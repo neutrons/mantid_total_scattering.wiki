@@ -10,6 +10,6 @@
     tox-gh-actions => 2.12.0
     ```
 
-    > The version of `tox` and `tox-conda` can be specified [here](https://github.com/neutrons/mantid_total_scattering/blob/58ac962c5ef7bcc6f0a43c3b64b940f3f05590c2/requirements-dev.txt#L5-L6) while the version of `tox-gh-actions` is specified [here](https://github.com/neutrons/mantid_total_scattering/blob/next/.github/workflows/actions.yml#L35).
+    > The version of `tox` and `tox-conda` can be specified [here](https://github.com/neutrons/mantid_total_scattering/blob/58ac962c5ef7bcc6f0a43c3b64b940f3f05590c2/requirements-dev.txt#L5-L6) while the version of `tox-gh-actions` is specified [here](https://github.com/neutrons/mantid_total_scattering/blob/next/.github/workflows/actions.yml#L35). However, it seems that the `requirements-dev.txt` file will also be used at another separate stage of `tox` which will then read the `requirements-dev.txt` file and install all packages using `pip`. In this case, the installation will fail since `pip` cannot read the version definition like this `tox=3.27.1`. For the moment, it seems that specifying `tox-gh-actions` version in the github action YAML file is enough for solving all the version conflict issue.
 
     > Refer to the link [here](https://github.com/neutrons/mantid_total_scattering/actions/runs/3968550016/jobs/6801858508#step:5:41) for a typical error msg when it is not working with this regard.
